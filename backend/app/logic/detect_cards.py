@@ -35,11 +35,19 @@ OVERLAP_LIMIT = 0.25
 # Image preprocessing settings
 MAX_IMAGE_DIMENSION = 1280
 
-# Tile settings. Smaller tiles help detect cards in larger table images.
-TILE_WIDTH = 200
-TILE_HEIGHT = 160
-TILE_OVERLAP = 0.30
-SCALES = (1.0, 2.0, 3.0)
+# Tile settings. The tile must be larger than a card: at 200x160 most tiles
+# held only a fragment of a card, which the model then had to identify.
+# Measured on the labeled dev set: 480x384 raised detection F1 from 0.910 to
+# 0.941 while cutting 77 tiles per image to 12.
+TILE_WIDTH = 480
+TILE_HEIGHT = 384
+TILE_OVERLAP = 0.20
+
+# One pass per tile. Scales 2.0 and 3.0 cropped the same region and only
+# enlarged it before the model's own resize, so they produced no change in
+# the final detections on any of the nine labeled photos. Dropping them took
+# the pipeline from 232 model calls per image to 13, and 1.16s to 0.08s.
+SCALES = (1.0,)
 
 # Images larger than this (on their longest side) are downscaled before
 # tiling so the tile parameters stay consistent across all image sizes.
