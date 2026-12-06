@@ -1,0 +1,36 @@
+{
+    "image":  "data/raw/Blackjack/IMG_0251.JPG",
+    "game":  "Blackjack",
+    "split":  "dev",
+    "deck_design":  "bicycle_standard",
+    "lighting":  "indoor_standard",
+    "angle":  "overhead",
+    "occlusion":  "partial",
+    "hands":  [
+                  [
+                      "2D",
+                      "10H",
+                      "7S"
+                  ],
+                  [
+                      "2H",
+                      "9D",
+                      "7D"
+                  ],
+                  [
+                      "JD",
+                      "KC"
+                  ],
+                  [
+                      "JH",
+                      "QD",
+                      "3C"
+                  ],
+                  [
+                      "JS",
+                      "4S",
+                      "4D"
+                  ]
+              ],
+    "notes":  ""
+}

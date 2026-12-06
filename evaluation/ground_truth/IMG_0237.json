@@ -1,0 +1,21 @@
+{
+    "image":  "data/raw/Baccarat/IMG_0237.JPG",
+    "game":  "EZ Baccarat",
+    "split":  "dev",
+    "deck_design":  "bicycle_standard",
+    "lighting":  "indoor_standard",
+    "angle":  "overhead",
+    "occlusion":  "none",
+    "hands":  [
+                  [
+                      "4D",
+                      "2S"
+                  ],
+                  [
+                      "JS",
+                      "3S",
+                      "AS"
+                  ]
+              ],
+    "notes":  ""
+}

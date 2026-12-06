@@ -27,6 +27,11 @@ from sklearn.cluster import DBSCAN
 
 from . import metrics
 
+from backend.app.logic.adaptive_clustering import (
+    cluster_cards_adaptive,
+    cluster_cards_hierarchical,
+)
+
 ROOT = Path(__file__).resolve().parents[1]
 GT_DIR = Path(__file__).resolve().parent / "ground_truth"
 OUT_DIR = Path(__file__).resolve().parent / "output"
@@ -97,6 +102,51 @@ CONFIGS = {
 for _eps in (0.15, 0.20, 0.25, 0.30, 0.40):
     _name = "eps_" + f"{_eps:.2f}".replace(".", "")
     CONFIGS[_name] = dict(SINGLE_SCALE, dbscan_eps=_eps)
+
+# Expanded DBSCAN sweep using optimized detection settings.
+for _eps in (
+    0.08, 0.10, 0.112, 0.13, 0.15,
+    0.18, 0.20, 0.25, 0.30, 0.35, 0.40
+):
+    _name = f"big_eps_{round(_eps * 1000):03d}"
+    CONFIGS[_name] = dict(
+        CONFIGS["big_tiles"],
+        dbscan_eps=_eps
+    )
+
+# Adaptive clustering experiments.
+for _factor in (1.0, 1.25, 1.5, 1.75, 2.0, 2.5, 3.0):
+    for _quantile in (0.5, 0.75):
+        _name = (
+            f"adaptive_f{round(_factor * 100):03d}"
+            f"_q{round(_quantile * 100):02d}"
+        )
+
+        CONFIGS[_name] = dict(
+            CONFIGS["big_tiles"],
+            grouping="adaptive",
+            adaptive_factor=_factor,
+            adaptive_quantile=_quantile,
+        )
+
+
+# Hierarchical clustering experiments.
+for _factor in (1.5, 2.0, 2.5, 3.0, 4.0):
+    for _linkage in ("complete", "average"):
+        _name = (
+            f"hierarchical_{_linkage}"
+            f"_f{round(_factor * 100):03d}"
+        )
+
+        CONFIGS[_name] = dict(
+            CONFIGS["big_tiles"],
+            grouping="hierarchical",
+            adaptive_factor=_factor,
+            adaptive_quantile=0.75,
+            hierarchical_linkage=_linkage,
+        )
+
+
 
 
 # what each run records, before the metric columns
@@ -289,8 +339,9 @@ def make_clean_boxes_per_class(pipeline):
     return clean_boxes
 
 
-# applies the settings, then puts everything back, even if a run raises
-# partway through. that is what stops a sweep leaking into the demo path
+
+# Applies the settings, then puts everything back,
+# even if a run raises partway through.
 @contextlib.contextmanager
 def apply_config(pipeline, settings):
     settings = dict(settings)
@@ -299,37 +350,83 @@ def apply_config(pipeline, settings):
     nms_per_class = settings.pop("nms_per_class", False)
     grouping = settings.pop("grouping", "dbscan")
     gap_factor = settings.pop("gap_factor", 1.0)
+    adaptive_factor = settings.pop("adaptive_factor", 1.5)
+    adaptive_quantile = settings.pop("adaptive_quantile", 0.5)
+    hierarchical_linkage = settings.pop(
+        "hierarchical_linkage", "complete"
+    )
 
-    # whatever is left is a real constant, safe to set directly
+    # Save original constants.
     saved_constants = {}
     for name in settings:
         saved_constants[name] = getattr(pipeline, name)
 
+    # Save original functions.
     saved_functions = {
         "cluster_cards": pipeline.cluster_cards,
         "deduplicate": pipeline.deduplicate,
         "clean_boxes": pipeline.clean_boxes,
     }
 
-    for name, value in settings.items():
-        setattr(pipeline, name, value)
-
-    if grouping == "hands":
-        pipeline.cluster_cards = make_cluster_cards_hands(pipeline, gap_factor)
-    elif dbscan_eps is not None:
-        pipeline.cluster_cards = make_cluster_cards_eps(dbscan_eps)
-
-    if dedupe_factor is not None:
-        pipeline.deduplicate = make_deduplicate(dedupe_factor)
-
-    if nms_per_class:
-        pipeline.clean_boxes = make_clean_boxes_per_class(pipeline)
-
     try:
+        for name, value in settings.items():
+            setattr(pipeline, name, value)
+
+        if grouping == "adaptive":
+            def adaptive_wrapper(
+                predictions, image_width, image_height
+            ):
+                return cluster_cards_adaptive(
+                    predictions,
+                    image_width,
+                    image_height,
+                    factor=adaptive_factor,
+                    quantile=adaptive_quantile,
+                )
+
+            pipeline.cluster_cards = adaptive_wrapper
+
+        elif grouping == "hierarchical":
+            def hierarchical_wrapper(
+                predictions, image_width, image_height
+            ):
+                return cluster_cards_hierarchical(
+                    predictions,
+                    image_width,
+                    image_height,
+                    factor=adaptive_factor,
+                    quantile=adaptive_quantile,
+                    linkage=hierarchical_linkage,
+                )
+
+            pipeline.cluster_cards = hierarchical_wrapper
+
+        elif grouping == "hands":
+            pipeline.cluster_cards = make_cluster_cards_hands(
+                pipeline, gap_factor
+            )
+
+        elif dbscan_eps is not None:
+            pipeline.cluster_cards = make_cluster_cards_eps(
+                dbscan_eps
+            )
+
+        if dedupe_factor is not None:
+            pipeline.deduplicate = make_deduplicate(
+                dedupe_factor
+            )
+
+        if nms_per_class:
+            pipeline.clean_boxes = make_clean_boxes_per_class(
+                pipeline
+            )
+
         yield
+
     finally:
         for name, value in saved_constants.items():
             setattr(pipeline, name, value)
+
         for name, function in saved_functions.items():
             setattr(pipeline, name, function)
 

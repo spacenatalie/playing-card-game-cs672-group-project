@@ -1,0 +1,58 @@
+config,image,repeat,split,deck_design,elapsed_s,infer_calls,raw,after_nms,after_dedup,unreadable_labels,det_n_true,det_n_pred,det_true_positive,det_false_positive,det_false_negative,det_precision,det_recall,det_f1,n_true_hands,n_pred_clusters,hand_count_error,grouping_accuracy,exact_hand_rate,true_game,pred_game,game_correct
+baseline,IMG_0221.JPG,1,dev,bicycle_standard,6.87,232,201,26,18,0,16,18,14,4,2,0.7777777777777778,0.875,0.823529411764706,6,9,3,0.75,0.3333333333333333,Blackjack,Unknown,0
+baseline,IMG_0222.JPG,1,dev,bicycle_standard,6.94,232,175,21,11,0,11,11,10,1,1,0.9090909090909091,0.9090909090909091,0.9090909090909091,6,6,0,0.9090909090909091,0.6666666666666666,Blackjack,Unknown,0
+baseline,IMG_0223.JPG,1,dev,bicycle_standard,6.75,232,203,25,14,0,14,14,13,1,1,0.9285714285714286,0.9285714285714286,0.9285714285714286,6,7,1,0.8571428571428571,0.6666666666666666,Blackjack,Unknown,0
+baseline,IMG_0224.JPG,1,dev,bicycle_standard,6.62,232,437,61,48,0,48,48,45,3,3,0.9375,0.9375,0.9375,14,18,4,0.7291666666666666,0.07142857142857142,Pai Gow Poker,Pai Gow Poker,1
+baseline,IMG_0225.JPG,1,dev,bicycle_standard,6.68,232,440,63,46,0,47,46,42,4,5,0.9130434782608695,0.8936170212765957,0.9032258064516129,14,9,-5,0.6595744680851063,0.21428571428571427,Pai Gow Poker,Blackjack,0
+baseline,IMG_0226.JPG,1,dev,bicycle_standard,6.75,232,507,66,48,0,48,48,46,2,2,0.9583333333333334,0.9583333333333334,0.9583333333333334,15,14,-1,0.7916666666666666,0.5333333333333333,Pai Gow Poker,Pai Gow Poker,1
+baseline,IMG_0227.JPG,1,dev,bicycle_standard,6.67,232,65,11,5,0,4,5,3,2,1,0.6,0.75,0.6666666666666665,2,5,3,0.5,0.0,EZ Baccarat,Unknown,0
+baseline,IMG_0228.JPG,1,dev,bicycle_standard,6.64,232,53,9,7,0,4,7,4,3,0,0.5714285714285714,1.0,0.7272727272727273,2,5,3,0.75,0.5,EZ Baccarat,Unknown,0
+baseline,IMG_0229.JPG,1,dev,bicycle_standard,6.74,232,66,12,6,0,6,6,6,0,0,1.0,1.0,1.0,2,4,2,0.6666666666666666,0.0,EZ Baccarat,Unknown,0
+baseline,IMG_0237.JPG,1,dev,bicycle_standard,6.9,232,13,10,7,0,5,7,4,3,1,0.5714285714285714,0.8,0.6666666666666666,2,6,4,0.4,0.0,EZ Baccarat,Unknown,0
+baseline,IMG_0239.JPG,1,dev,bicycle_standard,6.8,232,9,8,4,0,4,4,4,0,0,1.0,1.0,1.0,2,4,2,0.5,0.0,EZ Baccarat,Unknown,0
+baseline,IMG_0241.JPG,1,dev,bicycle_standard,6.65,232,16,8,4,0,6,4,4,0,2,1.0,0.6666666666666666,0.8,2,4,2,0.3333333333333333,0.0,EZ Baccarat,Unknown,0
+baseline,IMG_0243.JPG,1,dev,bicycle_standard,6.6,232,69,12,7,0,6,7,5,2,1,0.7142857142857143,0.8333333333333334,0.7692307692307692,2,4,2,0.5,0.0,EZ Baccarat,Blackjack,0
+baseline,IMG_0245.JPG,1,dev,bicycle_standard,6.64,232,15,13,7,0,6,7,6,1,0,0.8571428571428571,1.0,0.923076923076923,2,7,5,0.3333333333333333,0.0,EZ Baccarat,Unknown,0
+baseline,IMG_0247.JPG,1,dev,bicycle_standard,6.61,232,112,20,13,0,12,13,8,5,4,0.6153846153846154,0.6666666666666666,0.64,4,10,6,0.5,0.5,Blackjack,Unknown,0
+baseline,IMG_0249.JPG,1,dev,bicycle_standard,6.62,232,79,26,15,0,10,15,10,5,0,0.6666666666666666,1.0,0.8,3,7,4,0.9,0.0,Blackjack,Unknown,0
+baseline,IMG_0251.JPG,1,dev,bicycle_standard,6.81,232,116,39,20,0,14,20,13,7,1,0.65,0.9285714285714286,0.7647058823529412,5,11,6,0.6428571428571429,0.0,Blackjack,Unknown,0
+baseline,IMG_0253.JPG,1,dev,bicycle_standard,6.98,232,67,26,18,0,14,18,12,6,2,0.6666666666666666,0.8571428571428571,0.75,5,12,7,0.5,0.4,Blackjack,Unknown,0
+baseline,IMG_0255.JPG,1,dev,bicycle_standard,6.82,232,61,26,12,0,10,12,10,2,0,0.8333333333333334,1.0,0.9090909090909091,3,5,2,0.8,0.0,Blackjack,Unknown,0
+single_scale,IMG_0221.JPG,1,dev,bicycle_standard,2.26,78,75,25,18,0,16,18,13,5,3,0.7222222222222222,0.8125,0.7647058823529411,6,9,3,0.625,0.16666666666666666,Blackjack,Unknown,0
+single_scale,IMG_0222.JPG,1,dev,bicycle_standard,2.27,78,59,21,11,0,11,11,10,1,1,0.9090909090909091,0.9090909090909091,0.9090909090909091,6,6,0,0.9090909090909091,0.6666666666666666,Blackjack,Unknown,0
+single_scale,IMG_0223.JPG,1,dev,bicycle_standard,2.35,78,71,25,14,0,14,14,13,1,1,0.9285714285714286,0.9285714285714286,0.9285714285714286,6,7,1,0.8571428571428571,0.6666666666666666,Blackjack,Unknown,0
+single_scale,IMG_0224.JPG,1,dev,bicycle_standard,2.29,78,151,61,48,0,48,48,45,3,3,0.9375,0.9375,0.9375,14,18,4,0.7291666666666666,0.07142857142857142,Pai Gow Poker,Pai Gow Poker,1
+single_scale,IMG_0225.JPG,1,dev,bicycle_standard,2.28,78,152,63,46,0,47,46,42,4,5,0.9130434782608695,0.8936170212765957,0.9032258064516129,14,9,-5,0.6595744680851063,0.21428571428571427,Pai Gow Poker,Blackjack,0
+single_scale,IMG_0226.JPG,1,dev,bicycle_standard,2.26,78,172,65,48,0,48,48,46,2,2,0.9583333333333334,0.9583333333333334,0.9583333333333334,15,14,-1,0.7916666666666666,0.5333333333333333,Pai Gow Poker,Pai Gow Poker,1
+single_scale,IMG_0227.JPG,1,dev,bicycle_standard,2.26,78,28,11,5,0,4,5,3,2,1,0.6,0.75,0.6666666666666665,2,5,3,0.5,0.0,EZ Baccarat,Unknown,0
+single_scale,IMG_0228.JPG,1,dev,bicycle_standard,2.29,78,23,9,7,0,4,7,4,3,0,0.5714285714285714,1.0,0.7272727272727273,2,5,3,0.75,0.5,EZ Baccarat,Unknown,0
+single_scale,IMG_0229.JPG,1,dev,bicycle_standard,2.3,78,26,12,6,0,6,6,6,0,0,1.0,1.0,1.0,2,4,2,0.6666666666666666,0.0,EZ Baccarat,Unknown,0
+single_scale,IMG_0237.JPG,1,dev,bicycle_standard,2.2,78,10,10,7,0,5,7,4,3,1,0.5714285714285714,0.8,0.6666666666666666,2,6,4,0.4,0.0,EZ Baccarat,Unknown,0
+single_scale,IMG_0239.JPG,1,dev,bicycle_standard,2.17,78,9,8,4,0,4,4,4,0,0,1.0,1.0,1.0,2,4,2,0.5,0.0,EZ Baccarat,Unknown,0
+single_scale,IMG_0241.JPG,1,dev,bicycle_standard,2.26,78,10,8,4,0,6,4,4,0,2,1.0,0.6666666666666666,0.8,2,4,2,0.3333333333333333,0.0,EZ Baccarat,Unknown,0
+single_scale,IMG_0243.JPG,1,dev,bicycle_standard,2.23,78,26,12,7,0,6,7,5,2,1,0.7142857142857143,0.8333333333333334,0.7692307692307692,2,4,2,0.5,0.0,EZ Baccarat,Blackjack,0
+single_scale,IMG_0245.JPG,1,dev,bicycle_standard,2.28,78,13,13,7,0,6,7,6,1,0,0.8571428571428571,1.0,0.923076923076923,2,7,5,0.3333333333333333,0.0,EZ Baccarat,Unknown,0
+single_scale,IMG_0247.JPG,1,dev,bicycle_standard,2.29,78,45,20,13,0,12,13,8,5,4,0.6153846153846154,0.6666666666666666,0.64,4,10,6,0.5,0.5,Blackjack,Unknown,0
+single_scale,IMG_0249.JPG,1,dev,bicycle_standard,2.28,78,41,25,15,0,10,15,10,5,0,0.6666666666666666,1.0,0.8,3,7,4,0.9,0.0,Blackjack,Unknown,0
+single_scale,IMG_0251.JPG,1,dev,bicycle_standard,2.21,78,59,38,19,0,14,19,13,6,1,0.6842105263157895,0.9285714285714286,0.7878787878787878,5,10,5,0.6428571428571429,0.0,Blackjack,Unknown,0
+single_scale,IMG_0253.JPG,1,dev,bicycle_standard,2.21,78,40,26,18,0,14,18,12,6,2,0.6666666666666666,0.8571428571428571,0.75,5,12,7,0.5,0.4,Blackjack,Unknown,0
+single_scale,IMG_0255.JPG,1,dev,bicycle_standard,2.19,78,33,26,12,0,10,12,10,2,0,0.8333333333333334,1.0,0.9090909090909091,3,5,2,0.8,0.0,Blackjack,Unknown,0
+big_tiles,IMG_0221.JPG,1,dev,bicycle_standard,0.39,13,59,28,18,0,16,18,14,4,2,0.7777777777777778,0.875,0.823529411764706,6,9,3,0.75,0.3333333333333333,Blackjack,Unknown,0
+big_tiles,IMG_0222.JPG,1,dev,bicycle_standard,0.38,13,53,24,12,0,11,12,11,1,0,0.9166666666666666,1.0,0.9565217391304348,6,7,1,1.0,1.0,Blackjack,Unknown,0
+big_tiles,IMG_0223.JPG,1,dev,bicycle_standard,0.37,13,65,26,16,0,14,16,14,2,0,0.875,1.0,0.9333333333333333,6,8,2,0.8571428571428571,0.6666666666666666,Blackjack,Unknown,0
+big_tiles,IMG_0224.JPG,1,dev,bicycle_standard,0.41,13,145,68,49,0,48,49,46,3,2,0.9387755102040817,0.9583333333333334,0.9484536082474228,14,16,2,0.6666666666666666,0.14285714285714285,Pai Gow Poker,Pai Gow Poker,1
+big_tiles,IMG_0225.JPG,1,dev,bicycle_standard,0.4,13,147,68,49,0,47,49,45,4,2,0.9183673469387755,0.9574468085106383,0.9375000000000001,14,7,-7,0.574468085106383,0.14285714285714285,Pai Gow Poker,Blackjack,0
+big_tiles,IMG_0226.JPG,1,dev,bicycle_standard,0.4,13,130,66,48,0,48,48,47,1,1,0.9791666666666666,0.9791666666666666,0.9791666666666666,15,13,-2,0.75,0.4666666666666667,Pai Gow Poker,Pai Gow Poker,1
+big_tiles,IMG_0227.JPG,1,dev,bicycle_standard,0.4,13,24,8,4,0,4,4,4,0,0,1.0,1.0,1.0,2,4,2,0.5,0.0,EZ Baccarat,Unknown,0
+big_tiles,IMG_0228.JPG,1,dev,bicycle_standard,0.42,13,19,9,5,0,4,5,4,1,0,0.8,1.0,0.888888888888889,2,3,1,0.75,0.0,EZ Baccarat,Unknown,0
+big_tiles,IMG_0229.JPG,1,dev,bicycle_standard,0.43,13,33,13,7,0,6,7,6,1,0,0.8571428571428571,1.0,0.923076923076923,2,4,2,0.6666666666666666,0.0,EZ Baccarat,Unknown,0
+big_tiles,IMG_0237.JPG,1,dev,bicycle_standard,0.41,13,20,10,5,0,5,5,5,0,0,1.0,1.0,1.0,2,5,3,0.4,0.0,EZ Baccarat,Unknown,0
+big_tiles,IMG_0239.JPG,1,dev,bicycle_standard,0.42,13,29,8,4,0,4,4,4,0,0,1.0,1.0,1.0,2,4,2,0.5,0.0,EZ Baccarat,Unknown,0
+big_tiles,IMG_0241.JPG,1,dev,bicycle_standard,0.43,13,27,13,7,0,6,7,6,1,0,0.8571428571428571,1.0,0.923076923076923,2,6,4,0.3333333333333333,0.0,EZ Baccarat,Unknown,0
+big_tiles,IMG_0243.JPG,1,dev,bicycle_standard,0.43,13,36,12,6,0,6,6,6,0,0,1.0,1.0,1.0,2,5,3,0.5,0.0,EZ Baccarat,Unknown,0
+big_tiles,IMG_0245.JPG,1,dev,bicycle_standard,0.44,13,39,12,6,0,6,6,6,0,0,1.0,1.0,1.0,2,6,4,0.3333333333333333,0.0,EZ Baccarat,Unknown,0
+big_tiles,IMG_0247.JPG,1,dev,bicycle_standard,0.43,13,59,23,13,0,12,13,12,1,0,0.9230769230769231,1.0,0.9600000000000001,4,10,6,0.5,0.5,Blackjack,Unknown,0
+big_tiles,IMG_0249.JPG,1,dev,bicycle_standard,0.4,13,73,20,10,0,10,10,10,0,0,1.0,1.0,1.0,3,4,1,0.9,0.6666666666666666,Blackjack,Unknown,0
+big_tiles,IMG_0251.JPG,1,dev,bicycle_standard,0.43,13,91,29,16,0,14,16,14,2,0,0.875,1.0,0.9333333333333333,5,9,4,0.8571428571428571,0.8,Blackjack,Unknown,0
+big_tiles,IMG_0253.JPG,1,dev,bicycle_standard,0.41,13,90,29,17,0,14,17,14,3,0,0.8235294117647058,1.0,0.9032258064516129,5,12,7,0.6428571428571429,0.8,Blackjack,Unknown,0
+big_tiles,IMG_0255.JPG,1,dev,bicycle_standard,0.42,13,68,22,11,0,10,11,10,1,0,0.9090909090909091,1.0,0.9523809523809523,3,5,2,0.9,0.6666666666666666,Blackjack,Unknown,0
