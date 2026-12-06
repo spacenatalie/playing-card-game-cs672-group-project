@@ -1,0 +1,22 @@
+{
+  "image": "data/derived/IMG_0245_rot30.JPG",
+  "game": "EZ Baccarat",
+  "split": "dev",
+  "deck_design": "bicycle_standard",
+  "lighting": "indoor_standard",
+  "angle": "rot_30",
+  "occlusion": "none",
+  "hands": [
+    [
+      "4H",
+      "4C",
+      "QD"
+    ],
+    [
+      "KD",
+      "10D",
+      "9D"
+    ]
+  ],
+  "notes": "angle_study: rot_30 of IMG_0245.JPG. Synthetic warp, ground truth carried over unchanged."
+}

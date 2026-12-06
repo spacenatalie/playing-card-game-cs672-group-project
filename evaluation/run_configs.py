@@ -156,6 +156,9 @@ RUN_FIELDS = [
     "repeat",
     "split",
     "deck_design",
+    "angle",
+    "lighting",
+    "occlusion",
     "elapsed_s",
     "infer_calls",
     "raw",
@@ -196,6 +199,10 @@ def load_ground_truth(split="dev"):
             "game": doc["game"],
             "deck_design": doc.get("deck_design", "?"),
             "split": doc.get("split", "?"),
+            # carried so --group-by can break results down by condition
+            "angle": doc.get("angle", "?"),
+            "lighting": doc.get("lighting", "?"),
+            "occlusion": doc.get("occlusion", "?"),
         })
     return items
 
@@ -711,6 +718,9 @@ def main():
                     row["repeat"] = repeat
                     row["split"] = item["split"]
                     row["deck_design"] = item["deck_design"]
+                    row["angle"] = item["angle"]
+                    row["lighting"] = item["lighting"]
+                    row["occlusion"] = item["occlusion"]
                     rows.append(row)
 
                     print(

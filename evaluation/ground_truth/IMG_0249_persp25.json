@@ -1,0 +1,28 @@
+{
+  "image": "data/derived/IMG_0249_persp25.JPG",
+  "game": "Blackjack",
+  "split": "dev",
+  "deck_design": "bicycle_standard",
+  "lighting": "indoor_standard",
+  "angle": "persp_25",
+  "occlusion": "partial",
+  "hands": [
+    [
+      "10H",
+      "KC"
+    ],
+    [
+      "6S",
+      "9H",
+      "AD",
+      "3H"
+    ],
+    [
+      "8C",
+      "7S",
+      "2D",
+      "4S"
+    ]
+  ],
+  "notes": "angle_study: persp_25 of IMG_0249.JPG. Synthetic warp, ground truth carried over unchanged."
+}

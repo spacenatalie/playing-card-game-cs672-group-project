@@ -1,0 +1,87 @@
+{
+  "image": "data/derived/IMG_0225_rot45.JPG",
+  "game": "Pai Gow Poker",
+  "split": "dev",
+  "deck_design": "bicycle_standard",
+  "lighting": "indoor_standard",
+  "angle": "rot_45",
+  "occlusion": "none",
+  "hands": [
+    [
+      "QS",
+      "9S",
+      "7H",
+      "6C",
+      "5H"
+    ],
+    [
+      "JC",
+      "10C"
+    ],
+    [
+      "9D",
+      "9C"
+    ],
+    [
+      "2H",
+      "4C",
+      "7D",
+      "AH",
+      "AC"
+    ],
+    [
+      "JD",
+      "9H"
+    ],
+    [
+      "6S",
+      "8S",
+      "3S",
+      "KH",
+      "2S"
+    ],
+    [
+      "KC",
+      "AD"
+    ],
+    [
+      "2D",
+      "10S",
+      "QD",
+      "4S",
+      "4D"
+    ],
+    [
+      "8H",
+      "JS"
+    ],
+    [
+      "3D",
+      "5D",
+      "4H",
+      "2C"
+    ],
+    [
+      "8D",
+      "8C"
+    ],
+    [
+      "3C",
+      "3H",
+      "10H",
+      "7S"
+    ],
+    [
+      "6D",
+      "6H"
+    ],
+    [
+      "QC",
+      "QH",
+      "JH",
+      "7C",
+      "KD"
+    ]
+  ],
+  "notes": "angle_study: rot_45 of IMG_0225.JPG. Synthetic warp, ground truth carried over unchanged."
+}

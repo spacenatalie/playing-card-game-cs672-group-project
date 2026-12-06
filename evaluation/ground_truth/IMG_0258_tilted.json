@@ -1,0 +1,34 @@
+{
+  "image": "data/raw/Blackjack/IMG_0258_tilted.JPG",
+  "game": "Blackjack",
+  "split": "test",
+  "deck_design": "bicycle_standard",
+  "lighting": "indoor_standard",
+  "angle": "real_tilt",
+  "occlusion": "partial",
+  "hands": [
+    [
+      "QD",
+      "KC"
+    ],
+    [
+      "8H",
+      "9S"
+    ],
+    [
+      "8S",
+      "JH"
+    ],
+    [
+      "AC",
+      "3C",
+      "JS"
+    ],
+    [
+      "10H",
+      "5D",
+      "JD"
+    ]
+  ],
+  "notes": "Real oblique camera angle, not overhead. Cards overlap within hands. Last hand is the dealer. VERIFY card labels against the photo before using."
+}

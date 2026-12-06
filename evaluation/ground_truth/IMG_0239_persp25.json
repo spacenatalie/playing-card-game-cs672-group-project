@@ -1,0 +1,20 @@
+{
+  "image": "data/derived/IMG_0239_persp25.JPG",
+  "game": "EZ Baccarat",
+  "split": "dev",
+  "deck_design": "bicycle_standard",
+  "lighting": "indoor_standard",
+  "angle": "persp_25",
+  "occlusion": "none",
+  "hands": [
+    [
+      "QH",
+      "9C"
+    ],
+    [
+      "7H",
+      "8D"
+    ]
+  ],
+  "notes": "angle_study: persp_25 of IMG_0239.JPG. Synthetic warp, ground truth carried over unchanged."
+}

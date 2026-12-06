@@ -60,11 +60,14 @@ def analyze_image(contents):
 
     clusters = {}
     cards = []
+    unreadable = 0
     for prediction, cluster_id in zip(kept, cluster_ids):
         try:
             card = pipeline.read_card(prediction)
-        except SystemExit:
-            raise RuntimeError("Model returned an unsupported card label")
+        except ValueError:
+            # unknown label from the model
+            unreadable += 1
+            continue
 
         if cluster_id not in clusters:
             clusters[cluster_id] = []
@@ -87,6 +90,7 @@ def analyze_image(contents):
         "cards": cards,
         "clusters": cluster_results,
         "raw_count": len(raw),
+        "unreadable_labels": unreadable,
         "width": width,
         "height": height,
         "elapsed_seconds": round(time.perf_counter() - started, 1),

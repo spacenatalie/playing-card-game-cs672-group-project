@@ -1,0 +1,38 @@
+{
+  "image": "data/derived/IMG_0223_rot15.JPG",
+  "game": "Blackjack",
+  "split": "dev",
+  "deck_design": "bicycle_standard",
+  "lighting": "indoor_standard",
+  "angle": "rot_15",
+  "occlusion": "none",
+  "hands": [
+    [
+      "2C"
+    ],
+    [
+      "9S",
+      "2D",
+      "6S"
+    ],
+    [
+      "4D",
+      "5S",
+      "5C"
+    ],
+    [
+      "JD",
+      "2H"
+    ],
+    [
+      "9C",
+      "3C",
+      "5H"
+    ],
+    [
+      "9D",
+      "8C"
+    ]
+  ],
+  "notes": "angle_study: rot_15 of IMG_0223.JPG. Synthetic warp, ground truth carried over unchanged."
+}
