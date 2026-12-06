@@ -20,6 +20,7 @@ from dotenv import load_dotenv
 from inference import get_model
 from sklearn.cluster import DBSCAN
 from .game_classifier import classify_game
+from backend.app.logic.adaptive_clustering import cluster_cards_hierarchical
 
 from .card import read_card
 
@@ -210,16 +211,14 @@ def cluster_cards(predictions, image_width, image_height):
 
     Returns a list of cluster IDs, one per prediction (same order).
     """
-    if not predictions:
-        return []
-
-    coords = np.array([
-        [p.x / image_width, p.y / image_height]
-        for p in predictions
-    ])
-
-    labels = DBSCAN(eps=0.112, min_samples=1).fit_predict(coords)
-    return labels.tolist()
+    return cluster_cards_hierarchical(
+        predictions,
+        image_width,
+        image_height,
+        factor=2.5,
+        quantile=0.75,
+        linkage="average",
+    )
 
 
 def detect_tiled(model, image):
