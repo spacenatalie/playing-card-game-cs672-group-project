@@ -43,6 +43,30 @@ def encode_image(image):
     return "data:image/png;base64," + encoded_text
 
 
+def _best_orientation(pipeline, detector, image):
+    """For landscape images, also try 90-degree rotations and return whichever
+    orientation yields the most card detections."""
+    h, w = image.shape[:2]
+
+    def run(img):
+        raw = pipeline.detect_tiled(detector, img)
+        after_nms = pipeline.clean_boxes(raw)
+        kept = pipeline.deduplicate(after_nms)
+        return raw, kept
+
+    best_image = image
+    best_raw, best_kept = run(image)
+
+    if w > h:
+        for code in (cv2.ROTATE_90_CLOCKWISE, cv2.ROTATE_90_COUNTERCLOCKWISE):
+            rotated = cv2.rotate(image, code)
+            raw, kept = run(rotated)
+            if len(kept) > len(best_kept):
+                best_image, best_raw, best_kept = rotated, raw, kept
+
+    return best_image, best_raw, best_kept
+
+
 def analyze_image(contents):
     image = read_image(contents)
 
@@ -51,11 +75,9 @@ def analyze_image(contents):
 
     started = time.perf_counter()
     image = pipeline.standardize_image(image)
-    height, width = image.shape[:2]
     detector = load_detector(pipeline)
-    raw = pipeline.detect_tiled(detector, image)
-    kept = pipeline.clean_boxes(raw)
-    kept = pipeline.deduplicate(kept)
+    image, raw, kept = _best_orientation(pipeline, detector, image)
+    height, width = image.shape[:2]
     cluster_ids = pipeline.cluster_cards(kept, width, height)
 
     clusters = {}
