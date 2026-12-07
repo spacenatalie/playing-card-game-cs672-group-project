@@ -1,0 +1,22 @@
+{
+    "image":  "data/raw/Baccarat/IMG_0238.JPG",
+    "game":  "EZ Baccarat",
+    "split":  "test",
+    "deck_design":  "bicycle_standard",
+    "lighting":  "indoor_standard",
+    "angle":  "overhead",
+    "occlusion":  "partial",
+    "hands":  [
+                  [
+                      "6C",
+                      "5H",
+                      "6H"
+                  ],
+                  [
+                      "10S",
+                      "3D",
+                      "6C"
+                  ]
+              ],
+    "notes":  "Partially obscured 6C confirmed by dealer."
+}

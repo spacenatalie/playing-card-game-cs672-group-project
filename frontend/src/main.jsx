@@ -149,7 +149,7 @@ function App() {
       {file && !camera && <p className="filename">{file.name}</p>}
       {result && !camera && <section aria-label="Detection results">
         <button onClick={() => setShowOriginal(!showOriginal)}>{showOriginal ? 'Show detections' : 'Show original'}</button>
-        <p>Game: {result.game} · Cards: {result.cards.length} · Clusters: {result.clusters.length}</p>
+        <p>Game: {result.game} · Cards: {result.cards.length} · Clusters: {result.clusters.length} · Raw detections: {result.raw_count} · {result.elapsed_seconds}s</p>
         {result.clusters.map(cluster => <p key={cluster.id}>Cluster {cluster.id}: {cluster.cards.join(', ')}</p>)}
       </section>}
     </main>
