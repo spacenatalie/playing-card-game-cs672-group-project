@@ -252,7 +252,7 @@ def make_cluster_cards_hands(pipeline, gap_factor=1.0):
         for position, prediction in enumerate(predictions):
             try:
                 card = pipeline.read_card(prediction)
-            except (SystemExit, ValueError):
+            except ValueError:
                 # no Card to group, so fall back to singletons
                 return list(range(len(predictions)))
             cards.append(card)
@@ -458,8 +458,8 @@ def run_once(pipeline, model, image_bgr):
     for prediction, cluster_id in zip(kept, cluster_ids):
         try:
             card = pipeline.read_card(prediction)
-        except (SystemExit, ValueError):
-            # read_card raises SystemExit on an unknown label. count it rather
+        except ValueError:
+            # read_card raises ValueError on an unknown label. count it rather
             # than letting one odd label kill the sweep
             unreadable += 1
             continue

@@ -85,7 +85,7 @@ def analyze_image(contents):
     for prediction, cluster_id in zip(kept, cluster_ids):
         try:
             card = pipeline.read_card(prediction)
-        except SystemExit:
+        except ValueError:
             raise RuntimeError("Model returned an unsupported card label")
 
         if cluster_id not in clusters:

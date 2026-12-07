@@ -36,7 +36,7 @@ def read_card(prediction) -> Card:
     elif len(label) == 2 and label[0] in RANKS and label[1] in SUITS:
         rank, suit = label[0], label[1]
     else:
-        raise SystemExit(f"Unrecognized card label: {prediction.class_name}")
+        raise ValueError(f"Unrecognized card label: {prediction.class_name}")
 
     return Card(
         label=label,
