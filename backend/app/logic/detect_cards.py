@@ -193,6 +193,138 @@ def deduplicate(predictions):
     return kept
 
 
+
+def segment_cards(image):
+    """
+    Separate white playing cards from the green table.
+    Returns a binary mask of potential card regions.
+    """
+
+    # Convert image to HSV
+    hsv = cv2.cvtColor(image, cv2.COLOR_BGR2HSV)
+
+    # Extract saturation and brightness
+    saturation = hsv[:, :, 1]
+    brightness = hsv[:, :, 2]
+
+    # White cards generally have low saturation and high brightness
+    mask = cv2.inRange(
+        hsv,
+        np.array([0, 0, 220]),
+        np.array([180, 65, 255])
+    )
+
+    # Remove small isolated noise
+    kernel = cv2.getStructuringElement(
+        cv2.MORPH_ELLIPSE,
+        (3, 3)
+    )
+    mask = cv2.morphologyEx(
+        mask,
+        cv2.MORPH_OPEN,
+        kernel
+    )
+
+    return mask
+
+
+def detect_card_regions(card_mask):
+    """
+    Find connected white regions that may represent
+    physical playing cards.
+    """
+
+    contours, _ = cv2.findContours(
+        card_mask,
+        cv2.RETR_EXTERNAL,
+        cv2.CHAIN_APPROX_SIMPLE
+    )
+
+    regions = []
+
+    for contour in contours:
+
+        area = cv2.contourArea(contour)
+
+        # Ignore tiny white regions
+        if area < 500:
+            continue
+
+        x, y, w, h = cv2.boundingRect(contour)
+
+        regions.append({
+            "x": x,
+            "y": y,
+            "width": w,
+            "height": h,
+            "area": area
+        })
+
+    return regions
+
+
+def assign_detections_to_regions(predictions, regions):
+    """
+    Associate each rank/suit detection with a physical card region
+    based on whether its center falls inside the region.
+    """
+
+    for region in regions:
+        region["predictions"] = []
+
+    for p in predictions:
+
+        for region in regions:
+
+            x = region["x"]
+            y = region["y"]
+            w = region["width"]
+            h = region["height"]
+
+            if (x <= p.x <= x + w and
+                y <= p.y <= y + h):
+
+                region["predictions"].append(p)
+                break
+
+    return regions
+
+
+def visualize_card_regions(image, regions):
+    """
+    Draw bounding boxes around detected physical regions.
+    """
+
+    output = image.copy()
+
+    for i, region in enumerate(regions):
+
+        x = region["x"]
+        y = region["y"]
+        w = region["width"]
+        h = region["height"]
+
+        cv2.rectangle(
+            output,
+            (x, y),
+            (x + w, y + h),
+            (0, 0, 255),
+            2
+        )
+
+        cv2.putText(
+            output,
+            str(i + 1),
+            (x, y - 5),
+            cv2.FONT_HERSHEY_SIMPLEX,
+            0.6,
+            (0, 0, 255),
+            2
+        )
+
+    return output
+
+
 def cluster_cards(predictions, image_width, image_height):
     """
     Group detected cards into spatial clusters using DBSCAN.
@@ -350,6 +482,27 @@ def main():
     print(f"Processing resolution: {width}x{height}")
     print(f"Tile size: {TILE_WIDTH}x{TILE_HEIGHT}")
 
+    # Segment potential card surfaces
+    card_mask = segment_cards(image)
+
+    regions = detect_card_regions(card_mask)
+
+    print("\nPhysical card regions found:", len(regions))
+
+    for i, region in enumerate(regions):
+        print(f"Region {i + 1}: {region}")
+
+    region_image = visualize_card_regions(image, regions)
+
+    cv2.imwrite("card_regions2.jpg", region_image)
+
+    print("Saved card_regions2.jpg")
+
+    # Save segmentation result
+    cv2.imwrite("card_mask2.jpg", card_mask)
+
+    print("Saved card segmentation to card_mask2.jpg")
+
     # Load the pretrained Roboflow model.
     model = get_model(
         model_id=MODEL_ID,
@@ -368,6 +521,15 @@ def main():
             f"({p.x:.0f}, {p.y:.0f}) "
             f"size={p.width:.0f}x{p.height:.0f}"
         )
+
+    # Associate rank/suit detections with physical card regions.
+    regions = assign_detections_to_regions(kept, regions)
+
+    print("\nDetection assignments:")
+    for i, region in enumerate(regions):
+        print(f"\nRegion {i + 1}:")
+        for p in region["predictions"]:
+            print(f"  {p.class_name}: ({p.x:.0f}, {p.y:.0f})")
 
     # Cluster cards spatially.
     cluster_ids = cluster_cards(kept, width, height)
